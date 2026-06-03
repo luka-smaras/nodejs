@@ -1,0 +1,144 @@
+import { useState, useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useTranslate } from './i18n.jsx'
+import LanguageSwitcher from './LanguageSwitcher.jsx'
+import './Header.css'
+
+function Header(){
+    const t = useTranslate()
+    const [showCategories, setShowCategories] = useState(false)
+    const [searchQuery, setSearchQuery] = useState('')
+    const [user, setUser] = useState(null)
+    const [showProfileMenu, setShowProfileMenu] = useState(false)
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        const storedUser = localStorage.getItem('user')
+        if (storedUser) {
+            setUser(JSON.parse(storedUser))
+        }
+    }, [])
+
+    const categories = [
+        'Electronics',
+        'Sports & Outdoors',
+        'Fashion & Accessories',
+        'Home & Garden',
+        'Collectibles',
+        'Books & Media',
+        'Vehicles & Parts',
+        'Musical Instruments'
+    ]
+
+    const handleSearch = (e) => {
+        e.preventDefault()
+        if (searchQuery.trim()) {
+            navigate(`/browse?search=${encodeURIComponent(searchQuery)}`)
+            setSearchQuery('')
+        }
+    }
+
+    const handleCategoryClick = (category) => {
+        navigate(`/browse?category=${encodeURIComponent(category)}`)
+        setShowCategories(false)
+    }
+
+    const handleLogout = () => {
+        localStorage.removeItem('user')
+        localStorage.removeItem('token')
+        setUser(null)
+        setShowProfileMenu(false)
+        navigate('/login')
+    }
+
+    return(
+        <>
+            <header className='header'>
+                <div className='nav-container'>
+                    <div className='brand'>
+                        <Link to='/'>
+                            <h1>🔄 SwapSpot</h1>
+                        </Link>
+                    </div>
+                    <nav className='nav-links'>
+                        <Link to='/'>{t('nav.home')}</Link>
+                        <button 
+                            className='browse-btn'
+                            onClick={() => setShowCategories(!showCategories)}
+                        >
+                            {t('nav.browse')} {showCategories ? '▲' : '▼'}
+                        </button>
+                        <Link to='/favorites'>{t('nav.favorites')}</Link>
+                        <Link to='/my-offers'>{t('nav.myOffers')}</Link>
+                        <Link to='/messages'>{t('nav.messages')}</Link>
+                    </nav>
+                    <div className='search-bar'>
+                        <input 
+                            type='text' 
+                            placeholder={t('nav.searchPlaceholder')} 
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onKeyPress={(e) => e.key === 'Enter' && handleSearch(e)}
+                        />
+                        <button onClick={handleSearch}>{t('nav.search')}</button>
+                    </div>
+
+                    <div className='profile-container'>
+                        <LanguageSwitcher />
+                        <div className='profile-widget'>
+                            <button 
+                                className='profile-btn' 
+                                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                                title={user ? user.name : t('nav.guest')}
+                            >
+                                <div className='profile-pic'>
+                                    {user && user.profile_picture ? (
+                                        <img src={user.profile_picture} alt={user.name} />
+                                    ) : (
+                                        '👤'
+                                    )}
+                                </div>
+                                <span className='profile-name'>{user ? user.name : t('nav.guest')}</span>
+                            </button>
+
+                            {showProfileMenu && (
+                                <div className='profile-menu'>
+                                    {user ? (
+                                        <>
+                                            <Link to='/profile' onClick={() => setShowProfileMenu(false)}>👤 {t('nav.profile')}</Link>
+                                            <Link to='/favorites' onClick={() => setShowProfileMenu(false)}>❤️ {t('nav.favorites')}</Link>
+                                            <Link to='/my-offers' onClick={() => setShowProfileMenu(false)}>📋 {t('nav.myOffers')}</Link>
+                                            <Link to='/settings' onClick={() => setShowProfileMenu(false)}>⚙️ {t('nav.manageAccount')}</Link>
+                                            <button className='logout-btn' onClick={handleLogout}>🚪 {t('nav.logout')}</button>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Link to='/login' onClick={() => setShowProfileMenu(false)}>🔑 {t('nav.signIn')}</Link>
+                                            <Link to='/create-account' onClick={() => setShowProfileMenu(false)}>📝 {t('nav.createAccount')}</Link>
+                                        </>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    {showCategories && (
+                        <div className='categories-dropdown'>
+                            <div className='categories-container'>
+                                {categories.map((category, index) => (
+                                    <button 
+                                        key={index} 
+                                        className='category-item'
+                                        onClick={() => handleCategoryClick(category)}
+                                    >
+                                        {category}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </header>
+        </>
+    )
+}
+export default Header

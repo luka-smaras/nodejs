@@ -1,0 +1,59 @@
+CREATE DATABASE IF NOT EXISTS swapspot;
+USE swapspot;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  location VARCHAR(255) DEFAULT NULL,
+  bio TEXT DEFAULT NULL,
+  email_notifications TINYINT(1) DEFAULT 1,
+  trade_alerts TINYINT(1) DEFAULT 1,
+  marketing_emails TINYINT(1) DEFAULT 0,
+  private_profile TINYINT(1) DEFAULT 0,
+  show_location TINYINT(1) DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Add profile picture column for storing avatar URL
+ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_picture VARCHAR(1024) DEFAULT NULL;
+
+CREATE TABLE IF NOT EXISTS offers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  offered VARCHAR(255) NOT NULL,
+  wanted VARCHAR(255) NOT NULL,
+  description TEXT DEFAULT NULL,
+  category VARCHAR(100) DEFAULT NULL,
+  item_condition VARCHAR(100) DEFAULT NULL,
+  location VARCHAR(255) DEFAULT NULL,
+  contact_info VARCHAR(255) DEFAULT NULL,
+  images TEXT DEFAULT NULL,
+  rating DECIMAL(3,2) DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS favorites (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  offer_id INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_favorite (user_id, offer_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (offer_id) REFERENCES offers(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  from_user_id INT NOT NULL,
+  to_user_id INT NOT NULL,
+  offer_id INT DEFAULT NULL,
+  text TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (from_user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (to_user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (offer_id) REFERENCES offers(id) ON DELETE SET NULL
+);
