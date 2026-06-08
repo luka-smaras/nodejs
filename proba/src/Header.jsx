@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslate } from './i18n.jsx'
-import LanguageSwitcher from './LanguageSwitcher.jsx'
+import logo from './assets/svg/logo-1.svg'
 import './Header.css'
+import ProfileIcon from './assets/icons/User.svg?react'
+import SettingsIcon from './assets/icons/Setting_line.svg?react'
+//import LogoutIcon from './assets/icons/Sign_out_squre.svg?react'
+//import SignInIcon from './assets/icons/Sign_in_squre.svg?react'
 
 function Header(){
     const t = useTranslate()
@@ -17,6 +21,15 @@ function Header(){
         if (storedUser) {
             setUser(JSON.parse(storedUser))
         }
+    }, [])
+    // listen for auth changes (login/signup) to update header immediately
+    useEffect(() => {
+        const onAuth = () => {
+            const s = localStorage.getItem('user')
+            setUser(s ? JSON.parse(s) : null)
+        }
+        window.addEventListener('authChange', onAuth)
+        return () => window.removeEventListener('authChange', onAuth)
     }, [])
 
     const categories = [
@@ -57,7 +70,7 @@ function Header(){
                 <div className='nav-container'>
                     <div className='brand'>
                         <Link to='/'>
-                            <h1>🔄 SwapSpot</h1>
+                            <img src={logo} alt='SwapSpot Logo' className='logo' />
                         </Link>
                     </div>
                     <nav className='nav-links'>
@@ -69,7 +82,6 @@ function Header(){
                             {t('nav.browse')} {showCategories ? '▲' : '▼'}
                         </button>
                         <Link to='/favorites'>{t('nav.favorites')}</Link>
-                        <Link to='/my-offers'>{t('nav.myOffers')}</Link>
                         <Link to='/messages'>{t('nav.messages')}</Link>
                     </nav>
                     <div className='search-bar'>
@@ -84,7 +96,6 @@ function Header(){
                     </div>
 
                     <div className='profile-container'>
-                        <LanguageSwitcher />
                         <div className='profile-widget'>
                             <button 
                                 className='profile-btn' 
@@ -108,7 +119,7 @@ function Header(){
                                             <Link to='/profile' onClick={() => setShowProfileMenu(false)}>👤 {t('nav.profile')}</Link>
                                             <Link to='/favorites' onClick={() => setShowProfileMenu(false)}>❤️ {t('nav.favorites')}</Link>
                                             <Link to='/my-offers' onClick={() => setShowProfileMenu(false)}>📋 {t('nav.myOffers')}</Link>
-                                            <Link to='/settings' onClick={() => setShowProfileMenu(false)}>⚙️ {t('nav.manageAccount')}</Link>
+                                            <Link to='/settings' onClick={() => setShowProfileMenu(false)}> <SettingsIcon /> {t('nav.manageAccount')}</Link>
                                             <button className='logout-btn' onClick={handleLogout}>🚪 {t('nav.logout')}</button>
                                         </>
                                     ) : (

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useTranslate } from './i18n.jsx'
 import './Footer.css'
 
@@ -9,32 +10,32 @@ function Footer(){
                 <div className='footer-section'>
                     <h3>{t('footer.about')}</h3>
                     <ul>
-                        <li><a href='#'>{t('footer.about')}</a></li>
-                        <li><a href='#'>{t('footer.howItWorks')}</a></li>
-                        <li><a href='#'>{t('footer.blog')}</a></li>
+                        <li><Link to='/404'>{t('footer.about')}</Link></li>
+                        <li><Link to='/404'>{t('footer.howItWorks')}</Link></li>
+                        <li><Link to='/404'>{t('footer.blog')}</Link></li>
                     </ul>
                 </div>
                 <div className='footer-section'>
                     <h3>{t('footer.safety')}</h3>
                     <ul>
-                        <li><a href='#'>{t('footer.guidelines')}</a></li>
-                        <li><a href='#'>{t('footer.report')}</a></li>
+                        <li><Link to='/404'>{t('footer.guidelines')}</Link></li>
+                        <li><Link to='/404'>{t('footer.report')}</Link></li>
                     </ul>
                 </div>
                 <div className='footer-section'>
                     <h3>{t('footer.community')}</h3>
                     <ul>
-                        <li><a href='#'>{t('footer.contact')}</a></li>
-                        <li><a href='#'>{t('footer.support')}</a></li>
-                        <li><a href='#'>{t('footer.feedback')}</a></li>
+                        <li><Link to='/404'>{t('footer.contact')}</Link></li>
+                        <li><Link to='/404'>{t('footer.support')}</Link></li>
+                        <li><Link to='/404'>{t('footer.feedback')}</Link></li>
                     </ul>
                 </div>
                 <div className='footer-section'>
                     <h3>{t('footer.legal')}</h3>
                     <ul>
-                        <li><a href='#'>{t('footer.privacy')}</a></li>
-                        <li><a href='#'>{t('footer.terms')}</a></li>
-                        <li><a href='#'>{t('footer.cookies')}</a></li>
+                        <li><Link to='/404'>{t('footer.privacy')}</Link></li>
+                        <li><Link to='/404'>{t('footer.terms')}</Link></li>
+                        <li><Link to='/404'>{t('footer.cookies')}</Link></li>
                     </ul>
                 </div>
             </div>

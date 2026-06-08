@@ -8,13 +8,16 @@
 .offer-form-card h3 {
     margin: 0 0 0.5rem 0;
     font-size: 1.3rem;
-    color: #2c3e50;
+    color: var(--dark);
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+    font-weight: 600;
 }
 
 .offer-subtitle {
     margin: 0 0 1.5rem 0;
-    color: #7f8c8d;
+    color: var(--gray-500);
     font-size: 0.95rem;
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 .form-group {
@@ -25,7 +28,8 @@
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 600;
-    color: #2c3e50;
+    color: var(--dark);
+        font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
     font-size: 0.95rem;
 }
 
@@ -34,10 +38,10 @@
 .form-group select {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #ecf0f1;
+    border: 1px solid var(--gray-300);
     border-radius: 6px;
     font-size: 0.95rem;
-    font-family: inherit;
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
     transition: border-color 0.3s ease;
 }
 
@@ -45,8 +49,8 @@
 .form-group textarea:focus,
 .form-group select:focus {
     outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(143, 199, 62, 0.1);
 }
 
 .form-group textarea {
@@ -57,22 +61,25 @@
 .submit-btn {
     width: 100%;
     padding: 1rem;
-    background-color: #3498db;
-    color: white;
+    background-color: var(--primary);
+    color: var(--dark);
     border: none;
     border-radius: 6px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, box-shadow 0.2s ease;
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+    box-shadow: 0 2px 8px rgba(143, 199, 62, 0.2);
 }
 
 .submit-btn:hover {
-    background-color: #2980b9;
+    background-color: #6B9530;
+    box-shadow: 0 4px 12px rgba(143, 199, 62, 0.3);
 }
 
 .submit-btn:active {
-    background-color: #1f618d;
+    background-color: #5a7a29;
 }
 
 @media (min-width: 768px) {

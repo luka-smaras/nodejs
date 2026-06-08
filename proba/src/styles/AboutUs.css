@@ -1,7 +1,7 @@
 .about-us-page {
   width: 100%;
   min-height: 100vh;
-  background-color: #f5f7fa;
+  background-color: var(--light);
   padding: 1rem;
 }
 
@@ -14,16 +14,18 @@
 .hero-section {
   text-align: center;
   padding: 2rem 1rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(135deg, #8FC73E 0%, #A5D6A7 100%);
+  color: var(--dark);
   border-radius: 16px;
   margin-bottom: 2rem;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 .hero-section h1 {
   margin: 0 0 0.5rem 0;
   font-size: 2.2rem;
   line-height: 1.2;
+  font-weight: 700;
 }
 
 .hero-section p {
@@ -47,7 +49,9 @@
 .mission-card h2 {
   margin: 0 0 1rem 0;
   font-size: 1.6rem;
-  color: #2c3e50;
+  color: var(--dark);
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+  font-weight: 700;
 }
 
 .mission-card p {
@@ -55,6 +59,7 @@
   color: #555;
   line-height: 1.6;
   font-size: 1rem;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 /* Features Section Styling */
@@ -65,8 +70,10 @@
 .features-section h2 {
   text-align: center;
   font-size: 1.8rem;
-  color: #2c3e50;
+  color: var(--dark);
   margin: 0 0 1.5rem 0;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+  font-weight: 700;
 }
 
 .features-grid {
@@ -96,14 +103,17 @@
 .feature-card h3 {
   margin: 0 0 0.5rem 0;
   font-size: 1.2rem;
-  color: #2c3e50;
+  color: var(--dark);
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+  font-weight: 600;
 }
 
 .feature-card p {
   margin: 0;
-  color: #7f8c8d;
+  color: var(--gray-500);
   font-size: 0.95rem;
   line-height: 1.5;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 /* How It Works Section */
@@ -114,7 +124,9 @@
 .how-it-works-section h2 {
   text-align: center;
   font-size: 1.8rem;
-  color: #2c3e50;
+  color: var(--dark);
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+    font-weight: 700;
   margin: 0 0 1.5rem 0;
 }
 
@@ -140,12 +152,13 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  background-color: #3498db;
-  color: white;
+  background-color: var(--primary);
+  color: var(--dark);
   border-radius: 50%;
   font-weight: 600;
   font-size: 1.2rem;
   flex-shrink: 0;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 .step h3 {

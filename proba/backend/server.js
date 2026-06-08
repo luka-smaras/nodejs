@@ -10,6 +10,14 @@ import messagesRoutes from './routes/messages.js'
 
 dotenv.config()
 
+// fail fast if critical env vars are missing
+if (!process.env.JWT_SECRET) {
+  console.error('ERROR: JWT_SECRET is not set. Create a .env file with JWT_SECRET=<your-secret> or set the environment variable before starting the server.')
+  process.exit(1)
+}
+
+import runMigrations from './run_migrations.js'
+
 const app = express()
 const PORT = process.env.PORT || 4000
 
@@ -37,6 +45,15 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: err.message || 'Server error' })
 })
 
-app.listen(PORT, () => {
-  console.log(`SwapSpot backend running on http://localhost:${PORT}`)
-})
+;(async () => {
+  try {
+    await runMigrations()
+  } catch (err) {
+    console.error('Migrations failed:', err.message || err)
+    process.exit(1)
+  }
+
+  app.listen(PORT, () => {
+    console.log(`SwapSpot backend running on http://localhost:${PORT}`)
+  })
+})()

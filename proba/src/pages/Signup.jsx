@@ -52,6 +52,8 @@ function Signup() {
 
       setAuthToken(data.token)
       localStorage.setItem('user', JSON.stringify(data.user))
+      // notify other components (Header) about auth change
+      try { window.dispatchEvent(new Event('authChange')) } catch (e) {}
       setError('')
       navigate('/')
     } catch (err) {

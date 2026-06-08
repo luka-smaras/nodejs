@@ -1,9 +1,10 @@
 .language-switcher select {
   border-radius: 10px;
-  border: 1px solid #dfe6e9;
+  border: 1px solid var(--gray-300);
   background: white;
   padding: 0.6rem 0.8rem;
-  color: #2c3e50;
+  color: var(--dark);
   font-weight: 600;
   cursor: pointer;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
-import { useTranslate } from '../i18n.jsx'
+import { useTranslate, useLocale } from '../i18n.jsx'
 import { apiRequest } from '../api.js'
 import '../styles/Settings.css'
 
 function Settings() {
   const t = useTranslate()
+  const { locale, setLocale } = useLocale()
   const [settings, setSettings] = useState({
     emailNotifications: true,
     tradeAlerts: true,
@@ -20,6 +21,7 @@ function Settings() {
     bio: ''
   })
   const [saved, setSaved] = useState(false)
+  const [avatarFile, setAvatarFile] = useState(null)
 
   useEffect(() => {
     const token = localStorage.getItem('token')
@@ -78,6 +80,10 @@ function Settings() {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
+  const handleFileChange = (e) => {
+    setAvatarFile(e.target.files?.[0] || null)
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
 
@@ -108,6 +114,28 @@ function Settings() {
     }
   }
 
+  const handleAvatarUpload = async (e) => {
+    e.preventDefault()
+    if (!avatarFile) return
+    try {
+      const fd = new FormData()
+      fd.append('profilePicture', avatarFile)
+      const data = await apiRequest('/api/profile/picture', {
+        method: 'PUT',
+        body: fd
+      })
+      localStorage.setItem('user', JSON.stringify(data.user))
+      // notify header
+      try { window.dispatchEvent(new Event('authChange')) } catch (e) {}
+      setUser(data.user)
+      setAvatarFile(null)
+      setSaved(true)
+      setTimeout(() => setSaved(false), 2000)
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
   return (
     <main className='settings-page'>
       <div className='settings-container'>
@@ -116,6 +144,11 @@ function Settings() {
         <form onSubmit={handleSubmit} className='account-form'>
           <section className='settings-section'>
             <h2>{t('settings.accountTitle')}</h2>
+            <div className='form-group'>
+              <label htmlFor='profilePicture'>{t('settings.profilePicture') || 'Profile picture'}</label>
+              <input id='profilePicture' name='profilePicture' type='file' accept='image/*' onChange={handleFileChange} />
+              <button className='upload-btn' onClick={handleAvatarUpload} disabled={!avatarFile}>{t('settings.upload')}</button>
+            </div>
             <div className='form-group'>
               <label htmlFor='name'>{t('settings.nameLabel')}</label>
               <input
@@ -245,6 +278,22 @@ function Settings() {
                   />
                   <span className='toggle-slider'></span>
                 </label>
+              </div>
+            </div>
+          </section>
+
+          <section className='settings-section'>
+            <h2>Preferences</h2>
+            <div className='settings-group'>
+              <div className='setting-item'>
+                <div>
+                  <p className='setting-title'>Language</p>
+                  <p className='setting-desc'>Choose your preferred language</p>
+                </div>
+                <select value={locale} onChange={(e) => setLocale(e.target.value)} className='language-select'>
+                  <option value='en'>English</option>
+                  <option value='sr'>Srpski</option>
+                </select>
               </div>
             </div>
           </section>

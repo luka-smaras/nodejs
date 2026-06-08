@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
+    "migrate": "node run_migrations.js",
     "migrate-images": "node migrate-images.js"
   },
   "dependencies": {

@@ -10,7 +10,7 @@
     aspect-ratio: 1;
     border-radius: 12px;
     overflow: hidden;
-    background-color: #ecf0f1;
+    background-color: var(--gray-100);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -63,14 +63,14 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background-color: #bdc3c7;
+    background-color: var(--gray-500);
     border: none;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
 .indicator.active {
-    background-color: #3498db;
+    background-color: var(--primary);
     width: 30px;
     border-radius: 5px;
 }

@@ -1,16 +1,17 @@
 .header {
-    background-color: #2c3e50;
-    color: white;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: #F5F5F0;
+    color: #121212;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 2px solid #A5D6A7;
 }
 
 .nav-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0.75rem 1rem;
+    padding: 1rem 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -19,11 +20,28 @@
     position: relative;
 }
 
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+}
+
+.brand img,
+.brand .logo {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
 .brand h1 {
     margin: 0;
     font-size: 1.4rem;
-    color: #3498db;
+    color: #8FC73E;
     white-space: nowrap;
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 .nav-links {
@@ -35,39 +53,41 @@
 }
 
 .nav-links a {
-    color: white;
+    color: #121212;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
     font-size: 0.95rem;
     white-space: nowrap;
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 .nav-links a:hover {
-    color: #3498db;
+    color: #8FC73E;
 }
 
 .browse-btn {
     background: none;
     border: none;
-    color: white;
+    color: #121212;
     font-weight: 500;
     cursor: pointer;
     font-size: 0.95rem;
     transition: color 0.3s ease;
     white-space: nowrap;
     padding: 0;
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 .browse-btn:hover {
-    color: #3498db;
+    color: #8FC73E;
 }
 
 .categories-dropdown {
-    background-color: #34495e;
-    border-top: 3px solid #3498db;
+    background-color: #FAF9F6;
+    border-top: 3px solid #A5D6A7;
     padding: 1.5rem 1rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     width: 100%;
     position: absolute;
     top: 100%;
@@ -84,19 +104,20 @@
 }
 
 .category-item {
-    color: white;
+    color: #121212;
     text-decoration: none;
     padding: 1rem;
     border-radius: 6px;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
     font-size: 0.95rem;
     text-align: center;
     font-weight: 500;
+    font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 .category-item:hover {
-    background-color: #2563a8; /* darker blue for better contrast */
-    color: white;
+    background-color: #A5D6A7;
+    color: #121212;
 }
 
 .search-bar {
@@ -109,17 +130,19 @@
 
 .search-bar input {
     padding: 0.6rem 0.8rem;
-    border: none;
+    border: 1px solid #E0DFDA;
     border-radius: 4px;
     width: 100%;
     font-size: 0.9rem;
     flex: 1;
+    background-color: #FFFFFF;
+    color: #121212;
 }
 
 .search-bar button {
     padding: 0.6rem 1rem;
-    background-color: #3498db;
-    color: white;
+    background-color: #8FC73E;
+    color: #121212;
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -131,7 +154,7 @@
 }
 
 .search-bar button:hover {
-    background-color: #2980b9;
+    background-color: #A5D6A7;
 }
 
 /* Profile Container and Dropdown */
@@ -140,17 +163,6 @@
     align-items: center;
     gap: 0.75rem;
     margin-left: auto;
-}
-
-.language-switcher select {
-    border-radius: 10px;
-    border: 1px solid #dfe6e9;
-    background: white;
-    color: #2c3e50;
-    padding: 0.5rem 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    min-width: 80px;
 }
 
 .profile-widget {
@@ -163,7 +175,7 @@
     gap: 0.5rem;
     background: none;
     border: none;
-    color: white;
+    color: #121212;
     cursor: pointer;
     padding: 0.5rem 0.75rem;
     border-radius: 8px;
@@ -174,7 +186,7 @@
 }
 
 .profile-btn:hover {
-    background-color: rgba(52, 152, 219, 0.2);
+    background-color: rgba(165, 214, 167, 0.2);
 }
 
 .profile-pic {
@@ -184,14 +196,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #3498db;
+    background-color: #A5D6A7;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
     border-radius: 50%;
 }
 
 .profile-name {
     display: inline-block;
     font-weight: 600;
-    color: white;
+    color: #121212;
 }
 
 .profile-menu {

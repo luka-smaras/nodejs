@@ -254,6 +254,11 @@ const translations = {
       successMessage: 'Your offer request was sent.',
       loginRequired: 'Please sign in to send an offer.',
       noOfferSelected: 'No offer selected to message.'
+    },
+    notFound: {
+      title: 'Page Not Found',
+      message: 'Sorry, the page you are looking for does not exist. It might have been moved or deleted.',
+      backHome: 'Back to Home'
     }
   },
   sr: {
@@ -311,7 +316,7 @@ const translations = {
       successMessage: 'Nalog je uspešno kreiran!'
     },
     footer: {
-      about: 'O SwapSpot-u',
+      about: 'O nama',
       howItWorks: 'Kako radi',
       blog: 'Blog',
       safety: 'Sigurnost',
@@ -362,7 +367,7 @@ const translations = {
     },
     favorites: {
       title: 'Moji favoriti',
-      emptyMessage: '💙 Još niste sačuvali favorite.',
+      emptyMessage: ' Još niste sačuvali favorite.',
       emptyHelp: 'Pretražite ponude i kliknite na srce da ih sačuvate za kasnije!'
     },
     profile: {
@@ -509,6 +514,11 @@ const translations = {
       successMessage: 'Vaša ponuda je poslata.',
       loginRequired: 'Prijavite se da biste poslali ponudu.',
       noOfferSelected: 'Nije odabrana ponuda za poruku.'
+    },
+    notFound: {
+      title: 'Stranica nije pronađena',
+      message: 'Stranica koju tražite ne postoji. Možda je premešćena ili obrisana.',
+      backHome: 'Nazad na početnu'
     }
   }
 }

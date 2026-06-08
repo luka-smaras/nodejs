@@ -1,7 +1,7 @@
 .favorites-page {
   width: 100%;
   min-height: calc(100vh - 200px);
-  background-color: #f5f7fa;
+  background-color: var(--light);
   padding: 1rem;
 }
 
@@ -12,8 +12,10 @@
 
 .favorites-container h1 {
   font-size: 1.8rem;
-  color: #2c3e50;
+  color: var(--dark);
   margin: 0 0 1.5rem 0;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
+  font-weight: 700;
 }
 
 .favorites-grid {
@@ -33,15 +35,17 @@
 
 .no-favorites p:first-child {
   font-size: 1.3rem;
-  color: #2c3e50;
+  color: var(--dark);
   margin: 0 0 0.5rem 0;
   font-weight: 600;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 .no-favorites p:last-child {
   margin: 0;
-  color: #7f8c8d;
+  color: var(--gray-500);
   font-size: 0.95rem;
+  font-family: 'Futura PT', Futura, 'Century Gothic', 'Apple Gothic', sans-serif;
 }
 
 @media (min-width: 768px) {

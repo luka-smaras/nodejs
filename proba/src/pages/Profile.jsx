@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { useTranslate } from '../i18n.jsx'
 import { apiRequest } from '../api.js'
-import { useParams } from 'react-router-dom'
 import OfferCard from '../OfferCard.jsx'
 import '../styles/Profile.css'
 
@@ -12,6 +12,7 @@ function Profile() {
   const [offers, setOffers] = useState([])
   const [offersLoading, setOffersLoading] = useState(true)
   const params = useParams()
+  const isOwnProfile = !params.id
 
   useEffect(() => {
     const token = localStorage.getItem('token')
@@ -74,20 +75,14 @@ function Profile() {
               '👤'
             )}
           </div>
-          <div>
-            <h1>{user.name}</h1>
-            <p className='member-since'>{t('profile.memberSince')}</p>
-          </div>
+          <h1>{user.name}</h1>
+          <p className='member-since'>{t('profile.memberSince')}</p>
         </section>
 
         <section className='profile-stats'>
           <div className='stat-card'>
             <h3>{offersLoading ? '—' : offers.length}</h3>
             <p>{t('profile.totalOffers')}</p>
-          </div>
-          <div className='stat-card'>
-            <h3>—</h3>
-            <p>{t('profile.averageRating')}</p>
           </div>
           <div className='stat-card'>
             <h3>—</h3>
@@ -104,8 +99,30 @@ function Profile() {
           <p>{t('profile.aboutText')}</p>
         </section>
 
+        <section className='profile-info'>
+          <h2>{t('profile.contactInfoTitle')}</h2>
+          <div className='info-item'>
+            <span>{t('profile.emailLabel')}</span>
+            <p>{user.email || `${user.name}@email.com`}</p>
+          </div>
+          <div className='info-item'>
+            <span>{t('profile.locationLabel')}</span>
+            <p>Not specified</p>
+          </div>
+          <div className='info-item'>
+            <span>{t('profile.memberSinceLabel')}</span>
+            <p>2026</p>
+          </div>
+        </section>
+
         <section className='profile-offers'>
-          <h2>{t('profile.offersBy', { name: user.name })}</h2>
+          <div className='offers-section-header'>
+            <h2>{isOwnProfile ? t('myOffers.title') : t('profile.offersBy', { name: user.name })}</h2>
+            {isOwnProfile && (
+              <Link to='/create-offer' className='create-offer-btn'>{t('myOffers.createNewOffer')}</Link>
+            )}
+          </div>
+
           {offersLoading ? (
             <p>{t('home.loading')}</p>
           ) : offers.length ? (
@@ -123,6 +140,14 @@ function Profile() {
                   rating={o.rating}
                 />
               ))}
+            </div>
+          ) : isOwnProfile ? (
+            <div className='empty-offers-state'>
+              <div className='empty-offers-content'>
+                <h3>{t('myOffers.empty')}</h3>
+                <p>Start trading by creating your first offer. Share something you'd like to exchange!</p>
+                <Link to='/create-offer' className='create-offer-btn-large'>{t('myOffers.createNewOffer')}</Link>
+              </div>
             </div>
           ) : (
             <p>{t('profile.noOffers')}</p>

@@ -3,7 +3,6 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import Home from './pages/Home.jsx'
 import Messages from './pages/Messages.jsx'
-import MyOffers from './pages/MyOffers.jsx'
 import Browse from './pages/Browse.jsx'
 import TradeOffer from './pages/TradeOffer.jsx'
 import CreateOffer from './pages/CreateOffer.jsx'
@@ -13,6 +12,7 @@ import AboutUs from './pages/AboutUs.jsx'
 import Profile from './pages/Profile.jsx'
 import Settings from './pages/Settings.jsx'
 import Favorites from './pages/Favorites.jsx'
+import NotFound from './pages/NotFound.jsx'
 import { LocaleProvider } from './i18n.jsx'
 import './App.css'
 
@@ -28,7 +28,7 @@ function AppContent() {
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/browse' element={<Browse />} />
-          <Route path='/my-offers' element={<MyOffers />} />
+          <Route path='/my-offers' element={<Profile />} />
           <Route path='/messages' element={<Messages />} />
           <Route path='/trade-offer/:id' element={<TradeOffer />} />
           <Route path='/create-offer' element={<CreateOffer />} />
@@ -40,6 +40,7 @@ function AppContent() {
           <Route path='/settings' element={<Settings />} />
           <Route path='/manage-account' element={<Settings />} />
           <Route path='/favorites' element={<Favorites />} />
+          <Route path='/404' element={<NotFound />} />
         </Routes>
         {showLayout && <Footer />}
       </div>

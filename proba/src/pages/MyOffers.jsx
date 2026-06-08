@@ -34,11 +34,17 @@ function MyOffers() {
         {loading && <p className='section-note'>{t('home.loading')}</p>}
         {error && <p className='error-message'>{error}</p>}
 
-        <div className='offers-grid'>
-          {!loading && myOffers.length === 0 ? (
-            <p>{t('myOffers.empty')}</p>
-          ) : (
-            myOffers.map((offer) => (
+        {!loading && myOffers.length === 0 ? (
+          <div className='empty-offers-state'>
+            <div className='empty-offers-content'>
+              <h3>{t('myOffers.empty')}</h3>
+              <p>Start trading by creating your first offer. Share something you'd like to exchange!</p>
+              <Link to='/create-offer' className='create-offer-btn-large'>{t('myOffers.createNewOffer')}</Link>
+            </div>
+          </div>
+        ) : (
+          <div className='offers-grid'>
+            {myOffers.map((offer) => (
               <OfferCard
                 key={offer.id}
                 id={offer.id}
@@ -49,9 +55,9 @@ function MyOffers() {
                 location={offer.location}
                 rating={offer.rating}
               />
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   )
