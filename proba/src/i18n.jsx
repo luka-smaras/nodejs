@@ -245,7 +245,7 @@ const translations = {
       fair: 'Fair',
       needsRepair: 'Needs Repair',
       location: 'Your Location *',
-      locationPlaceholder: 'City, State',
+      locationPlaceholder: 'Location',
       contact: 'Contact Info *',
       contactPlaceholder: 'Email or phone',
       message: 'Message (Optional)',

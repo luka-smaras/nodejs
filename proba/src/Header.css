@@ -247,6 +247,12 @@
 .profile-menu button:hover {
     background-color: #ecf0f1;
 }
+.profile-menu a svg, 
+.profile-menu button svg {
+    flex-shrink: 0;   /* Prevents the icon from squishing */
+    width: 16px !important;
+    height: 16px !important;
+}
 
 .logout-btn {
     color: #e74c3c;

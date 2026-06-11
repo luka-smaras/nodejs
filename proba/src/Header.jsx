@@ -3,10 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useTranslate } from './i18n.jsx'
 import logo from './assets/svg/logo-1.svg'
 import './Header.css'
-import ProfileIcon from './assets/icons/User.svg?react'
-import SettingsIcon from './assets/icons/Setting_line.svg?react'
-//import LogoutIcon from './assets/icons/Sign_out_squre.svg?react'
-//import SignInIcon from './assets/icons/Sign_in_squre.svg?react'
+import ProfileIconPath from './assets/icons/User.svg'
+import SettingsIconPath from './assets/icons/Setting_line.svg'
+import LogoutIconPath from './assets/icons/Sign_out_squre.svg'
+import LoginIconPath from './assets/icons/Sign_in_squre.svg'
 
 function Header(){
     const t = useTranslate()
@@ -15,6 +15,7 @@ function Header(){
     const [user, setUser] = useState(null)
     const [showProfileMenu, setShowProfileMenu] = useState(false)
     const navigate = useNavigate()
+    
 
     useEffect(() => {
         const storedUser = localStorage.getItem('user')
@@ -116,15 +117,15 @@ function Header(){
                                 <div className='profile-menu'>
                                     {user ? (
                                         <>
-                                            <Link to='/profile' onClick={() => setShowProfileMenu(false)}>👤 {t('nav.profile')}</Link>
+                                            <Link to='/profile' onClick={() => setShowProfileMenu(false)}> <img src={ProfileIconPath} alt="profile" style={{ width: 24, height: 24 }} /> {t('nav.profile')}</Link>
                                             <Link to='/favorites' onClick={() => setShowProfileMenu(false)}>❤️ {t('nav.favorites')}</Link>
                                             <Link to='/my-offers' onClick={() => setShowProfileMenu(false)}>📋 {t('nav.myOffers')}</Link>
-                                            <Link to='/settings' onClick={() => setShowProfileMenu(false)}> <SettingsIcon /> {t('nav.manageAccount')}</Link>
-                                            <button className='logout-btn' onClick={handleLogout}>🚪 {t('nav.logout')}</button>
+                                            <Link to='/settings' onClick={() => setShowProfileMenu(false)}> <img src={SettingsIconPath} alt="settings" style={{ width: 24, height: 24 }} /> {t('nav.manageAccount')}</Link>
+                                            <button className='logout-btn' onClick={handleLogout}><img src={LogoutIconPath} alt="logout" style={{ width: 24, height: 24 }} /> {t('nav.logout')}</button>
                                         </>
                                     ) : (
                                         <>
-                                            <Link to='/login' onClick={() => setShowProfileMenu(false)}>🔑 {t('nav.signIn')}</Link>
+                                            <Link to='/login' onClick={() => setShowProfileMenu(false)}> <img src={LoginIconPath} alt="login" style={{ width: 24, height: 24 }} /> {t('nav.signIn')}</Link>
                                             <Link to='/create-account' onClick={() => setShowProfileMenu(false)}>📝 {t('nav.createAccount')}</Link>
                                         </>
                                     )}
