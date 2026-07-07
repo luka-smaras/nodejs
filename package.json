@@ -1,0 +1,11 @@
+{
+  "name": "swapspot-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix swapspot run dev",
+    "build": "npm --prefix swapspot run build",
+    "preview": "npm --prefix swapspot run preview",
+    "backend:dev": "npm --prefix swapspot/backend run dev",
+    "backend:start": "npm --prefix swapspot/backend run start"
+  }
+}
