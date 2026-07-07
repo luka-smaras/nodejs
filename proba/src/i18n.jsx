@@ -107,8 +107,8 @@ const translations = {
     },
     favorites: {
       title: 'My Favorites',
-      emptyMessage: '💙 You have not saved any favorites yet.',
-      emptyHelp: 'Browse offers and click the heart icon to save them for later!'
+      emptyMessage: 'You have not saved any favorites yet.',
+      emptyHelp: 'Browse offers and click the flag icon to save them for later!'
     },
     profile: {
       loginPrompt: 'Please log in to view your profile.',
@@ -142,11 +142,13 @@ const translations = {
       emailLabel: 'Email Address',
       locationLabel: 'Location',
       bioLabel: 'Bio',
+      aboutText: 'Add your bio here to help others know more about you and your trading interests.',
       contactTitle: 'Contact Details',
       saveChanges: 'Save Changes',
       savedSuccess: '✓ Changes saved successfully!',
       dangerZoneTitle: 'Danger Zone',
-      deleteAccountButton: 'Delete Account'
+      deleteAccountButton: 'Delete Account',
+      profilePicture: 'Profile Picture'
     },
     browse: {
       title: 'Browse Offers',
@@ -367,8 +369,8 @@ const translations = {
     },
     favorites: {
       title: 'Moji favoriti',
-      emptyMessage: ' Još niste sačuvali favorite.',
-      emptyHelp: 'Pretražite ponude i kliknite na srce da ih sačuvate za kasnije!'
+      emptyMessage: 'Još niste sačuvali favorite.',
+      emptyHelp: 'Pretražite ponude i kliknite na zastavicu da ih sačuvate za kasnije!'
     },
     profile: {
       loginPrompt: 'Molimo prijavite se da biste videli svoj profil.',
@@ -406,7 +408,8 @@ const translations = {
       saveChanges: 'Sačuvaj izmene',
       savedSuccess: '✓ Izmene su uspešno sačuvane!',
       dangerZoneTitle: 'Rizična zona',
-      deleteAccountButton: 'Obriši nalog'
+      deleteAccountButton: 'Obriši nalog',
+      profilePicture: 'Profilna slika'
     },
     browse: {
       title: 'Pretraži ponude',

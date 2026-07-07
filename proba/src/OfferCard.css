@@ -1,3 +1,6 @@
+*{
+    text-decoration: none;
+}
 .offer-card {
     background: white;
     border-radius: 12px;

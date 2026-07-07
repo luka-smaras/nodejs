@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 import { useTranslate } from './i18n.jsx'
 import { apiRequest } from './api.js'
 import './OfferCard.css'
+import FlagUnchecked from './assets/icons/Flag_alt.svg'
+import FlagChecked from './assets/icons/Flag_alt_fill.svg'
+import PinIcon from './assets/icons/Pin_alt.svg'
+import Swap from './assets/icons/Vertical_swap.svg'
 
 function OfferCard({ id, image, images, title, offered, wanted, location, rating, saved = false }) {
   const t = useTranslate()
@@ -78,7 +82,7 @@ function OfferCard({ id, image, images, title, offered, wanted, location, rating
           onClick={handleSave}
           title={isSaved ? 'Remove from favorites' : 'Add to favorites'}
         >
-          {isSaved ? '❤️' : '🤍'}
+          {isSaved ? <img src={FlagChecked} alt="Remove favorite" style={{ width: 24, height: 24 }} /> : <img src={FlagUnchecked} alt="Add favorite" style={{ width: 24, height: 24 }} />}
         </button>
       </div>
       {images && images.length > 1 && (
@@ -103,13 +107,15 @@ function OfferCard({ id, image, images, title, offered, wanted, location, rating
           <div className='offer-item'>
             <p className='value'>{offered}</p>
           </div>
-          <div className='swap-icon'>🔄</div>
+          <div className='swap-icon'>
+            <img src={Swap} style={{ width: 32, height: 24 }} />
+          </div>
           <div className='offer-item'>
             <p className='value'>{wanted}</p>
           </div>
         </div>
         <div className='card-footer'>
-          <p className='location'>📍 {location || 'Unknown'}</p>
+          <p className='location'> <img src={PinIcon} style={{ width: 16, height: 16,  }} /> {location || 'Unknown'}</p>
           <div className='contact-btn'>{t('offerCard.makeOffer')}</div>
         </div>
       </div>

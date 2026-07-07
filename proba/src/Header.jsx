@@ -7,6 +7,9 @@ import ProfileIconPath from './assets/icons/User.svg'
 import SettingsIconPath from './assets/icons/Setting_line.svg'
 import LogoutIconPath from './assets/icons/Sign_out_squre.svg'
 import LoginIconPath from './assets/icons/Sign_in_squre.svg'
+import Flag from './assets/icons/Flag_alt.svg'
+import Offers from './assets/icons/Arhive.svg'
+//import Search from './assets/icons/Search.svg'
 
 function Header(){
     const t = useTranslate()
@@ -62,7 +65,7 @@ function Header(){
         localStorage.removeItem('token')
         setUser(null)
         setShowProfileMenu(false)
-        navigate('/login')
+        navigate('/home')
     }
 
     return(
@@ -88,7 +91,7 @@ function Header(){
                     <div className='search-bar'>
                         <input 
                             type='text' 
-                            placeholder={t('nav.searchPlaceholder')} 
+                            placeholder= {t('nav.searchPlaceholder')} 
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             onKeyPress={(e) => e.key === 'Enter' && handleSearch(e)}
@@ -117,15 +120,15 @@ function Header(){
                                 <div className='profile-menu'>
                                     {user ? (
                                         <>
-                                            <Link to='/profile' onClick={() => setShowProfileMenu(false)}> <img src={ProfileIconPath} alt="profile" style={{ width: 24, height: 24 }} /> {t('nav.profile')}</Link>
-                                            <Link to='/favorites' onClick={() => setShowProfileMenu(false)}>❤️ {t('nav.favorites')}</Link>
-                                            <Link to='/my-offers' onClick={() => setShowProfileMenu(false)}>📋 {t('nav.myOffers')}</Link>
-                                            <Link to='/settings' onClick={() => setShowProfileMenu(false)}> <img src={SettingsIconPath} alt="settings" style={{ width: 24, height: 24 }} /> {t('nav.manageAccount')}</Link>
-                                            <button className='logout-btn' onClick={handleLogout}><img src={LogoutIconPath} alt="logout" style={{ width: 24, height: 24 }} /> {t('nav.logout')}</button>
+                                            <Link to='/profile' onClick={() => setShowProfileMenu(false)}> <img src={ProfileIconPath} alt="profile" style={{ width: 18, height: 18 }} /> {t('nav.profile')}</Link>
+                                            <Link to='/favorites' onClick={() => setShowProfileMenu(false)}> <img src={Flag} alt="favorites" style={{ width: 18, height: 18 }} /> {t('nav.favorites')}</Link>
+                                            <Link to='/my-offers' onClick={() => setShowProfileMenu(false)}> <img src={Offers} alt="Offers" style={{ width: 18, height: 18 }} /> {t('nav.myOffers')}</Link>
+                                            <Link to='/settings' onClick={() => setShowProfileMenu(false)}> <img src={SettingsIconPath} alt="settings" style={{ width: 18, height: 18 }} /> {t('nav.manageAccount')}</Link>
+                                            <button className='logout-btn' onClick={handleLogout}><img src={LogoutIconPath} alt="logout" style={{ width: 18, height: 18 }} /> {t('nav.logout')}</button>
                                         </>
                                     ) : (
                                         <>
-                                            <Link to='/login' onClick={() => setShowProfileMenu(false)}> <img src={LoginIconPath} alt="login" style={{ width: 24, height: 24 }} /> {t('nav.signIn')}</Link>
+                                            <Link to='/login' onClick={() => setShowProfileMenu(false)}> <img src={LoginIconPath} alt="login" style={{ width: 18, height: 18 }} /> {t('nav.signIn')}</Link>
                                             <Link to='/create-account' onClick={() => setShowProfileMenu(false)}>📝 {t('nav.createAccount')}</Link>
                                         </>
                                     )}
