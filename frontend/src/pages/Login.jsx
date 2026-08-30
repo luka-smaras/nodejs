@@ -45,7 +45,6 @@ function Login() {
               <h1>{t('login.title')}</h1>
               <p>{t('login.subtitle')}</p>
             </div>
-            <LanguageSwitcher />
           </div>
 
           <form onSubmit={handleSubmit} className='login-form'>

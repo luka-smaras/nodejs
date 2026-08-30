@@ -6,6 +6,7 @@ import path from 'path'
 import fs from 'fs'
 import sharp from 'sharp'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
+import { auditLog, isAllowedImageMimeType, isValidEmail, normalizeEmail, sanitizeErrorMessage } from '../lib/security.js'
 
 const router = express.Router()
 
@@ -28,7 +29,7 @@ const upload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    if (!file.mimetype.startsWith('image/')) return cb(new Error('Only image uploads allowed'))
+    if (!isAllowedImageMimeType(file.mimetype)) return cb(new Error('Only image uploads allowed'))
     cb(null, true)
   }
 })
@@ -73,7 +74,12 @@ router.put('/', requireAuth, async (req, res) => {
     showLocation
   } = req.body
 
-  const [existing] = await pool.query('SELECT id FROM users WHERE email = ? AND id != ?', [email, req.user.id])
+  const normalizedEmail = normalizeEmail(email)
+  if (!name || typeof name !== 'string' || name.trim().length < 2 || !normalizedEmail || !isValidEmail(normalizedEmail)) {
+    return res.status(400).json({ error: 'Invalid profile data.' })
+  }
+
+  const [existing] = await pool.query('SELECT id FROM users WHERE email = ? AND id != ?', [normalizedEmail, req.user.id])
   if (existing.length > 0) {
     return res.status(409).json({ error: 'Email is already used by another account.' })
   }
@@ -81,15 +87,15 @@ router.put('/', requireAuth, async (req, res) => {
   await pool.query(
     `UPDATE users SET name = ?, email = ?, location = ?, bio = ?, email_notifications = ?, trade_alerts = ?, marketing_emails = ?, private_profile = ?, show_location = ? WHERE id = ?`,
     [
-      name,
-      email,
-      location || null,
-      bio || null,
-      emailNotifications ? 1 : 0,
-      tradeAlerts ? 1 : 0,
-      marketingEmails ? 1 : 0,
-      privateProfile ? 1 : 0,
-      showLocation ? 1 : 0,
+      name.trim(),
+      normalizedEmail,
+      typeof location === 'string' ? location.trim() : null,
+      typeof bio === 'string' ? bio.trim() : null,
+      Boolean(emailNotifications) ? 1 : 0,
+      Boolean(tradeAlerts) ? 1 : 0,
+      Boolean(marketingEmails) ? 1 : 0,
+      Boolean(privateProfile) ? 1 : 0,
+      Boolean(showLocation) ? 1 : 0,
       req.user.id
     ]
   )
@@ -119,7 +125,7 @@ router.put('/picture', requireAuth, upload.single('profilePicture'), async (req,
       profileUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`
     }
   } catch (err) {
-    console.error('Failed processing profile image', err)
+    auditLog('profile.picture.failed', { userId: req.user.id, error: sanitizeErrorMessage(err) })
     return res.status(500).json({ error: 'Failed processing image' })
   }
 
@@ -130,7 +136,12 @@ router.put('/picture', requireAuth, upload.single('profilePicture'), async (req,
 
 // public profile view by id (no sensitive fields)
 router.get('/:id', async (req, res) => {
-  const [rows] = await pool.query('SELECT id, name, location, bio, profile_picture, created_at FROM users WHERE id = ?', [req.params.id])
+  const id = Number(req.params.id)
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: 'Invalid user id.' })
+  }
+
+  const [rows] = await pool.query('SELECT id, name, location, bio, profile_picture, created_at FROM users WHERE id = ?', [id])
   if (rows.length === 0) return res.status(404).json({ error: 'User not found.' })
   res.json({ user: rows[0] })
 })

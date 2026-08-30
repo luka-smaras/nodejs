@@ -6,6 +6,7 @@ import path from 'path'
 import fs from 'fs'
 import sharp from 'sharp'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
+import { auditLog, isAllowedImageMimeType, isValidIdentifier, sanitizeErrorMessage } from '../lib/security.js'
 
 const router = express.Router()
 
@@ -29,7 +30,7 @@ const upload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024, files: 10 },
   fileFilter: (req, file, cb) => {
-    if (!file.mimetype.startsWith('image/')) {
+    if (!isAllowedImageMimeType(file.mimetype)) {
       return cb(new Error('Only image uploads are allowed'))
     }
     cb(null, true)
@@ -73,7 +74,7 @@ async function processOfferImage(file, { protocol, host }) {
 
     return `${protocol}://${host}/uploads/${path.basename(file.filename)}`
   } catch (err) {
-    console.error('Failed processing image', file.filename, err)
+    auditLog('offer.image.failed', { file: file.filename, error: sanitizeErrorMessage(err) })
     return null
   }
 }
@@ -138,12 +139,17 @@ router.get('/mine', requireAuth, async (req, res) => {
 })
 
 router.get('/:id', async (req, res) => {
+  const id = Number(req.params.id)
+  if (!isValidIdentifier(id)) {
+    return res.status(400).json({ error: 'Invalid offer id.' })
+  }
+
   const [rows] = await pool.query(
     `SELECT o.*, u.name AS sellerName, u.location AS sellerLocation, u.profile_picture AS sellerPicture
       FROM offers o
       JOIN users u ON u.id = o.user_id
       WHERE o.id = ?`,
-    [req.params.id]
+    [id]
   )
   if (rows.length === 0) {
     return res.status(404).json({ error: 'Offer not found.' })
@@ -164,6 +170,10 @@ router.post('/', requireAuth, upload.array('images', 10), async (req, res) => {
     contactInfo
   } = req.body
 
+  if (typeof title !== 'string' || title.trim().length < 3 || typeof offered !== 'string' || offered.trim().length < 1 || typeof wanted !== 'string' || wanted.trim().length < 1 || typeof category !== 'string' || category.trim().length < 1 || typeof condition !== 'string' || condition.trim().length < 1 || typeof location !== 'string' || location.trim().length < 1 || typeof contactInfo !== 'string' || contactInfo.trim().length < 1) {
+    return res.status(400).json({ error: 'Invalid offer data.' })
+  }
+
   let images = []
   if (req.files && req.files.length) {
     const imageResults = await Promise.all(
@@ -182,7 +192,7 @@ router.post('/', requireAuth, upload.array('images', 10), async (req, res) => {
     `INSERT INTO offers
       (user_id, title, offered, wanted, description, category, item_condition, location, contact_info, images)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [req.user.id, title, offered, wanted, description || '', category, condition, location, contactInfo, imagesJson]
+    [req.user.id, title.trim(), offered.trim(), wanted.trim(), (description || '').trim(), category.trim(), condition.trim(), location.trim(), contactInfo.trim(), imagesJson]
   )
 
   const [rows] = await pool.query(
@@ -193,11 +203,17 @@ router.post('/', requireAuth, upload.array('images', 10), async (req, res) => {
     [result.insertId]
   )
 
+  auditLog('offer.created', { userId: req.user.id, offerId: result.insertId })
   res.status(201).json({ offer: parseRows(rows)[0] })
 })
 
 // get offers for a specific user id (public)
 router.get('/user/:id', async (req, res) => {
+  const id = Number(req.params.id)
+  if (!isValidIdentifier(id)) {
+    return res.status(400).json({ error: 'Invalid user id.' })
+  }
+
   const [rows] = await pool.query(
     `SELECT o.*, u.name AS sellerName, u.location AS sellerLocation, u.profile_picture AS sellerPicture
       FROM offers o

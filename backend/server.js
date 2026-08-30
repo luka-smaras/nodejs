@@ -7,6 +7,7 @@ import profileRoutes from './routes/profile.js'
 import offersRoutes from './routes/offers.js'
 import favoritesRoutes from './routes/favorites.js'
 import messagesRoutes from './routes/messages.js'
+import { sanitizeErrorMessage } from './lib/security.js'
 
 dotenv.config()
 
@@ -41,8 +42,8 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use((err, req, res, next) => {
-  console.error(err)
-  res.status(500).json({ error: err.message || 'Server error' })
+  console.error('Unhandled error', { message: err && err.message, stack: process.env.NODE_ENV !== 'production' ? err && err.stack : undefined })
+  res.status(500).json({ error: sanitizeErrorMessage(err) })
 })
 
 ;(async () => {

@@ -1,6 +1,7 @@
 import express from 'express'
 import pool from '../db.js'
 import { requireAuth } from '../middleware/auth.js'
+import { auditLog, isValidIdentifier } from '../lib/security.js'
 
 const router = express.Router()
 
@@ -34,14 +35,25 @@ router.get('/', requireAuth, async (req, res) => {
 
 router.post('/', requireAuth, async (req, res) => {
   const { offerId, toUserId: explicitToUserId, text } = req.body
-  if (!text) {
+  if (typeof text !== 'string' || text.trim().length < 1) {
     return res.status(400).json({ error: 'text is required.' })
   }
 
-  let toUserId = explicitToUserId || null
+  let toUserId = null
+  if (explicitToUserId !== undefined && explicitToUserId !== null) {
+    const explicitId = Number(explicitToUserId)
+    if (!isValidIdentifier(explicitId)) {
+      return res.status(400).json({ error: 'Invalid toUserId.' })
+    }
+    toUserId = explicitId
+  }
 
-  if (offerId) {
-    const [rows] = await pool.query('SELECT user_id FROM offers WHERE id = ?', [offerId])
+  if (offerId !== undefined && offerId !== null) {
+    const offerIdNumber = Number(offerId)
+    if (!isValidIdentifier(offerIdNumber)) {
+      return res.status(400).json({ error: 'Invalid offerId.' })
+    }
+    const [rows] = await pool.query('SELECT user_id FROM offers WHERE id = ?', [offerIdNumber])
     if (rows.length === 0) {
       return res.status(404).json({ error: 'Offer not found.' })
     }
@@ -58,9 +70,10 @@ router.post('/', requireAuth, async (req, res) => {
 
   await pool.query(
     'INSERT INTO messages (from_user_id, to_user_id, offer_id, text) VALUES (?, ?, ?, ?)',
-    [req.user.id, toUserId, offerId || null, text]
+    [req.user.id, toUserId, offerId ? Number(offerId) : null, text.trim()]
   )
 
+  auditLog('message.sent', { fromUserId: req.user.id, toUserId, offerId: offerId ? Number(offerId) : null })
   res.status(201).json({ success: true })
 })
 

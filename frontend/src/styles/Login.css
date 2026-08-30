@@ -1,11 +1,10 @@
 .login-page {
   width: 100%;
   min-height: 100vh;
-  background: linear-gradient(135deg, #8FC73E 0%, #A5D6A7 100%);
+  background: whitesmoke;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
 }
 
 .auth-top {
